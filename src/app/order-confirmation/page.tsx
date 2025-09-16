@@ -76,7 +76,7 @@ export default function OrderConfirmation() {
       setOrderDetails(newOrder);
       localStorage.setItem('cart', '[]');
 
-      fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/phone`, {
+      fetch(`${process.env.NEXT_PUBLIC_API_URL}api/users/phone`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

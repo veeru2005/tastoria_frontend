@@ -8,7 +8,7 @@ import {
   BookOpenIcon,
   ClipboardDocumentListIcon,
   UsersIcon,
-  Cog6ToothIcon,
+  DocumentChartBarIcon,
 } from "@heroicons/react/24/solid";
 import Link from "next/link";
 
@@ -53,7 +53,7 @@ export default function AdminDashboardLayout({
     { label: "Menu", icon: BookOpenIcon, href: "/admin/dashboard/menu" },
     { label: "Order Management", icon: ClipboardDocumentListIcon, href: "/admin/dashboard/orders" },
     { label: "Users", icon: UsersIcon, href: "/admin/dashboard/users" },
-    { label: "Settings", icon: Cog6ToothIcon, href: "/admin/dashboard/settings" },
+    { label: "Reports", icon: DocumentChartBarIcon, href: "/admin/dashboard/reports" },
   ];
 
   return (

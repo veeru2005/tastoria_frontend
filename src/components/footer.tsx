@@ -26,29 +26,34 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative w-full min-h-[220px] bg-gradient-to-br from-blue-50 via-white to-amber-50 px-6 sm:px-12 py-12 border-t border-gray-200">
+    <footer className="relative w-full bg-gradient-to-br from-blue-50 via-white to-amber-50 px-4 sm:px-12 py-8 sm:py-12 border-t border-gray-200">
 
-      <div className="mx-auto max-w-7xl grid grid-cols-1 md:grid-cols-4 gap-8 min-h-[120px]">
+      <div className="max-w-7xl mx-0 md:mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-6 sm:gap-8 items-start justify-items-start">
         {/* Logo Section */}
-        <div className="flex flex-col items-start">
-          <div className="relative w-[160px] h-[60px]">
+        <div className="col-span-1 md:col-span-3 flex flex-col items-start text-left">
+          <div className="w-full max-w-[160px] mb-3 overflow-hidden flex-shrink-0 mx-0">
             <Image
               src="/image/Tastoria.webp"
               alt="Tastoria Cafe Logo"
               width={160}
               height={60}
-              className="mb-4 object-contain"
+              className="block w-full h-auto"
+              sizes="(max-width: 640px) 140px, 160px"
+              style={{ objectFit: 'contain' }}
             />
           </div>
 
-          <p className="text-gray-600 text-sm leading-relaxed">
+          {/* Visible brand name under the logo on mobile and below on desktop */}
+          <h6 className="mt-2 text-lg font-semibold text-gray-800">Tastoria Cafe</h6>
+
+          <p className="text-gray-600 text-sm leading-relaxed max-w-full sm:max-w-[260px] mt-1">
             Bringing flavors to life, one bite at a time.
           </p>
         </div>
 
         {/* Navigation Links */}
-        <div>
-          <h6 className="mb-4 text-gray-800 font-semibold">Quick Links</h6>
+        <div className="col-span-1 md:col-span-4 mt-4 md:mt-0 flex flex-col items-start text-left">
+          <h6 className="mb-3 text-gray-800 font-semibold">Quick Links</h6>
           <ul className="space-y-2">
             {LINKS.map((link, idx) => (
               <li key={idx}>
@@ -63,10 +68,13 @@ export function Footer() {
           </ul>
         </div>
 
+        {/* Spacer on small screens to keep layout balanced */}
+        <div className="hidden md:block md:col-span-1" />
+
         {/* Social Links */}
-        <div>
-          <h6 className="mb-4 text-gray-800 font-semibold">Follow Us</h6>
-          <div className="flex space-x-4">
+        <div className="col-span-1 md:col-span-4 mt-4 md:mt-0 flex flex-col items-start text-left">
+          <h6 className="mb-3 text-gray-800 font-semibold">Follow Us</h6>
+          <div className="flex space-x-3 justify-start">
             {SOCIAL_LINKS.map((social, idx) => (
               <a
                 key={idx}
@@ -74,7 +82,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.title}
-                className="flex items-center justify-center w-8 h-8 text-gray-600 hover:text-amber-600 transition"
+                className="flex items-center justify-center w-9 h-9 sm:w-8 sm:h-8 text-gray-600 hover:text-amber-600 transition bg-white/50 rounded-md"
               >
                 <social.icon className="w-5 h-5 shrink-0"/>
 
@@ -85,7 +93,7 @@ export function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="mt-12 border-t border-gray-200 pt-6 text-center">
+      <div className="mt-8 sm:mt-12 border-t border-gray-200 pt-5 sm:pt-6 text-left md:text-center">
         <p className="text-gray-500 text-sm">
           © {currentYear} Tastoria Cafe. All rights reserved.
           <br />
